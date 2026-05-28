@@ -1,0 +1,54 @@
+# Dependencies
+node_modules
+npm-debug.log*
+
+# Build output (local)
+build
+dist
+
+# Development
+.vite
+.cache
+*.local
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+credentials.json
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.claude
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Testing & Screenshots
+.playwright-mcp
+screenshots
+
+# Temporary files
+*.bak
+*.bak2
+*.tmp
+temp_*
+
+# Documentation
+docs
+
+# GitHub
+.github

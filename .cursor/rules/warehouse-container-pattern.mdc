@@ -1,0 +1,139 @@
+---
+description: Concrete container/reducer/saga conventions when working inside src/containers/
+alwaysApply: false
+globs:
+  - "src/containers/**/*.ts"
+  - "src/containers/**/*.tsx"
+---
+
+# Container module conventions
+
+## constants.ts
+
+```ts
+import { keyMirror } from "src/utilities/keyMirror";
+
+export const pageName = "DashboardPage" as const;
+
+export const ActionTypes = keyMirror(
+  ["CLASS_DTO", "RESPONSE_DTO", "RESET_DATA", "API_GET_OVERVIEW"] as const,
+  pageName,
+);
+```
+
+## reducer.ts
+
+```ts
+import { createFeatureReducer, FeatureState } from "src/utilities/createFeatureReducer";
+import { ActionTypes } from "./constants";
+
+export interface DashboardClassDTO { isLoading: boolean; errorMessage: string | null }
+export interface DashboardResponseDTO { dashboardData: DashboardData }
+export type DashboardState = FeatureState<DashboardClassDTO, DashboardResponseDTO>;
+
+export default createFeatureReducer<DashboardClassDTO, DashboardResponseDTO>(
+  ActionTypes,
+  {
+    classDTO: { isLoading: false, errorMessage: null },
+    responseDTO: { dashboardData: getInitialDashboardData() },
+  },
+);
+```
+
+## actions.ts
+
+Three boilerplate actions plus one `api*` action per saga handler:
+
+```ts
+export const updateClassDTO = (payload) => ({ type: ActionTypes.CLASS_DTO, payload });
+export const updateResponseDTO = (payload) => ({ type: ActionTypes.RESPONSE_DTO, payload });
+export const resetData = () => ({ type: ActionTypes.RESET_DATA });
+
+export const apiGetOverview = (onResponse?) => ({
+  type: ActionTypes.API_GET_OVERVIEW, payload: {}, onResponse,
+});
+```
+
+## selectors.ts
+
+```ts
+import { createSelector } from "reselect";
+import type { RootReduxState } from "src/configuration/store";
+import { pageName } from "./constants";
+
+const stateSelector = (state: RootReduxState) => state[pageName] as DashboardState;
+export const getClassDTO = () => createSelector(stateSelector, (s) => s.classDTO);
+export const getResponseDTO = () => createSelector(stateSelector, (s) => s.responseDTO);
+```
+
+## saga.ts
+
+```ts
+function* apiGetOverview(action: ApiAction<unknown>): SagaIterator {
+  yield put(updateClassDTO({ isLoading: true, errorMessage: null }));
+  try {
+    const response: Response = yield call(apiFetch, DASHBOARD.OVERVIEW, { method: "GET" });
+    if (!response.ok) {
+      yield put(updateClassDTO({ isLoading: false, errorMessage: MSG_UNIVERSAL_ERROR }));
+      yield put(showRootDialog({ type: ROOT_DIALOG_TYPE.WARNING, message: MSG_UNIVERSAL_ERROR }));
+      return;
+    }
+    const json: { data?: Overview } = yield call([response, "json"]);
+    yield put(updateResponseDTO({ overview: json.data ?? null }));
+    yield put(updateClassDTO({ isLoading: false }));
+    action.onResponse?.(json);
+  } catch {
+    yield put(updateClassDTO({ isLoading: false, errorMessage: MSG_UNIVERSAL_ERROR }));
+  }
+}
+
+export default function* dashboardSaga(): SagaIterator {
+  yield all([
+    takeLatest(ActionTypes.API_GET_OVERVIEW, loadingInterceptor, apiGetOverview),
+  ]);
+}
+```
+
+Always wrap state-fetching sagas in `loadingInterceptor` so the global
+loader auto-toggles. Pure side-effect sagas (e.g. silent polling) can
+skip it.
+
+## index.tsx
+
+For containers that take over data fetching from the page (preferred):
+
+```tsx
+import { useInjectReducer, useInjectSaga } from "redux-injectors";
+
+const DashboardContainer = ({ currentRole, onNavigate }: Props) => {
+  useInjectReducer({ key: pageName, reducer });
+  useInjectSaga({ key: pageName, saga });
+  const dispatch = useDispatch();
+  const { dashboardData } = useSelector(getResponseDTO());
+  const { isLoading, errorMessage } = useSelector(getClassDTO());
+  useEffect(() => { dispatch(apiGetOverview()); }, [dispatch]);
+  return <DashboardPage dashboardData={dashboardData} isLoading={isLoading} ... />;
+};
+
+export default DashboardContainer;
+```
+
+For scaffold containers (Redux infrastructure ready, page still owns its
+fetching during the migration):
+
+```tsx
+const InventoryContainer = createScaffoldContainer({
+  pageName, reducer, saga, Component: InventoryPage, resetAction: resetData,
+});
+
+export default InventoryContainer;
+```
+
+## Don'ts
+
+- Don't `dispatch` from a presentational `components/pages/*` page —
+  that work lives in the container or in flows that the container owns.
+- Don't import from `services/api` or `src/api/services` in new code.
+  Use `apiFetch` + `configuration/network/path`.
+- Don't add Axios for new requests; the unified layer is fetch-based.
+- Don't change Tailwind / shadcn classes when migrating a feature.

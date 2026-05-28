@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  warehouse-app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: a2z-warehouse-dev
+    ports:
+      - "3010:3010"
+    volumes:
+      # Mount source code for hot-reload
+      - ./src:/app/src
+      - ./index.html:/app/index.html
+      - ./vite.config.ts:/app/vite.config.ts
+      # Prevent overwriting node_modules
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    stdin_open: true
+    tty: true
+    networks:
+      - warehouse-network
+
+  # Production build
+  warehouse-app-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: a2z-warehouse-prod
+    ports:
+      - "3001:80"
+    restart: unless-stopped
+    profiles:
+      - production
+    networks:
+      - warehouse-network
+
+networks:
+  warehouse-network:
+    driver: bridge

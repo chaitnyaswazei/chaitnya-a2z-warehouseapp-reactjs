@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+*.tsbuildinfo
+
+# Development
+.vite/
+.cache/
+*.local
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+credentials.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing & Screenshots
+.playwright-mcp/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+!docs/screenshots/*.png
+
+# Temporary files
+*.bak
+*.bak2
+*.tmp
+temp_*
+*.log
+
+# Scripts (one-time use)
+fix_*.sh
+patch_*.sh
+fix-*.sh
+*.patch.txt
+
+# Git
+.git/

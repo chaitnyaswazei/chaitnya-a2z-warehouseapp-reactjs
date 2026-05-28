@@ -1,0 +1,523 @@
+{
+  "auth": {
+    "mockCredentials": [
+      { "email": "staff@a2zpos.com", "password": "staff123", "role": "fulfillment-staff", "name": "Fulfillment Staff" },
+      { "email": "manager@a2zpos.com", "password": "manager123", "role": "warehouse-manager", "name": "Warehouse Manager" },
+      { "email": "admin@a2zpos.com", "password": "admin123", "role": "super-admin", "name": "Warehouse Admin" }
+    ],
+    "users": {
+      "staff@a2zpos.com": {
+        "user": {
+          "id": "1",
+          "name": "Fulfillment Staff",
+          "email": "staff@a2zpos.com",
+          "role": "Warehouse User",
+          "backend_role": "fulfillment-staff",
+          "permissions": ["orders.view", "orders.pick", "orders.pack", "inventory.view"]
+        },
+        "role": "fulfillment-staff"
+      },
+      "manager@a2zpos.com": {
+        "user": {
+          "id": "2",
+          "name": "Warehouse Manager",
+          "email": "manager@a2zpos.com",
+          "role": "Warehouse Manager",
+          "backend_role": "warehouse-manager",
+          "permissions": ["orders.view", "orders.manage", "inventory.view", "inventory.manage", "reports.view"]
+        },
+        "role": "warehouse-manager"
+      },
+      "admin@a2zpos.com": {
+        "user": {
+          "id": "3",
+          "name": "Warehouse Admin",
+          "email": "admin@a2zpos.com",
+          "role": "Warehouse Admin",
+          "backend_role": "super-admin",
+          "permissions": ["*"]
+        },
+        "role": "super-admin"
+      }
+    },
+    "loginResponse": {
+      "access_token": "mock-access-token",
+      "refresh_token": "mock-refresh-token",
+      "expires_in": 3600,
+      "token_type": "Bearer",
+      "requires_2fa": true,
+      "session_id": "mock-2fa-session"
+    },
+    "twoFactorVerifyResponse": {
+      "access_token": "mock-access-token-verified",
+      "refresh_token": "mock-refresh-token-verified",
+      "expires_in": 3600,
+      "token_type": "Bearer"
+    },
+    "permissions": ["*"]
+  },
+
+  "dashboard": {
+    "overview": {
+      "total_orders": 247,
+      "pending_orders": 28,
+      "in_progress_orders": 42,
+      "completed_orders": 177,
+      "sla_compliance_rate": 94,
+      "average_processing_time": 38,
+      "active_staff": 24,
+      "warehouse_utilization": 78
+    },
+    "realtime": {
+      "current_picking": 12,
+      "current_packing": 8,
+      "current_shipping": 5,
+      "staff_on_duty": 24,
+      "orders_per_hour": 32,
+      "last_updated": "2025-01-15T16:30:00Z"
+    },
+    "inventoryAlerts": [
+      { "id": "ALERT-001", "type": "low_stock", "severity": "high", "item_sku": "TR-PRINT-80", "item_name": "Thermal Receipt Printer", "current_stock": 8, "reorder_level": 15, "created_at": "2025-01-15T09:00:00Z" },
+      { "id": "ALERT-002", "type": "out_of_stock", "severity": "critical", "item_sku": "CD-STD-16", "item_name": "Cash Drawer Standard", "current_stock": 0, "reorder_level": 10, "created_at": "2025-01-15T10:30:00Z" }
+    ],
+    "staffProductivity": [
+      { "staff_id": "W001", "staff_name": "John Smith", "orders_processed": 45, "average_time_minutes": 32, "efficiency_score": 94, "shift": "Morning" },
+      { "staff_id": "W002", "staff_name": "Emma Davis", "orders_processed": 52, "average_time_minutes": 28, "efficiency_score": 96, "shift": "Morning" },
+      { "staff_id": "W003", "staff_name": "Mike Chen", "orders_processed": 38, "average_time_minutes": 35, "efficiency_score": 88, "shift": "Afternoon" },
+      { "staff_id": "W004", "staff_name": "Sarah Lee", "orders_processed": 41, "average_time_minutes": 30, "efficiency_score": 92, "shift": "Morning" }
+    ],
+    "slaPerformance": {
+      "overall_compliance": 94,
+      "on_time_rate": 88,
+      "average_processing_time": 38,
+      "violations_count": 12,
+      "by_priority": [
+        { "priority": "high", "compliance": 96, "count": 45 },
+        { "priority": "medium", "compliance": 94, "count": 120 },
+        { "priority": "low", "compliance": 90, "count": 82 }
+      ],
+      "trend": [
+        { "date": "2025-01-09", "compliance": 92 },
+        { "date": "2025-01-10", "compliance": 93 },
+        { "date": "2025-01-11", "compliance": 94 },
+        { "date": "2025-01-12", "compliance": 95 },
+        { "date": "2025-01-13", "compliance": 93 },
+        { "date": "2025-01-14", "compliance": 94 },
+        { "date": "2025-01-15", "compliance": 94 }
+      ]
+    },
+    "comparativeAnalytics": {
+      "current_period": { "orders": 247, "compliance": 94, "efficiency": 92 },
+      "previous_period": { "orders": 232, "compliance": 91, "efficiency": 89 },
+      "change": { "orders": 6.5, "compliance": 3.3, "efficiency": 3.4 }
+    },
+    "scheduledReports": [
+      { "id": "RPT-001", "name": "Daily Operations Summary", "schedule": "Daily 6:00 AM", "format": "PDF", "recipients": ["manager@a2zpos.com"], "enabled": true, "last_run": "2025-01-15T06:00:00Z" },
+      { "id": "RPT-002", "name": "Weekly SLA Report", "schedule": "Weekly Monday 8:00 AM", "format": "Excel", "recipients": ["admin@a2zpos.com"], "enabled": true, "last_run": "2025-01-13T08:00:00Z" }
+    ]
+  },
+
+  "orders": {
+    "list": [
+      {
+        "id": "ORD-2025-001",
+        "order_id": "ORD-2025-001",
+        "order_number": "ORD-2025-001",
+        "merchantName": "TechCorp Solutions",
+        "customer": { "name": "TechCorp Solutions", "email": "orders@techcorp.com" },
+        "items": 12,
+        "item_count": 12,
+        "priority": "high",
+        "status": "pending",
+        "assignedTo": "John Smith",
+        "assigned_to": { "id": "W001", "name": "John Smith" },
+        "assignedBy": "System",
+        "assignedAt": "2025-01-10T10:30:00Z",
+        "assigned_at": "2025-01-10T10:30:00Z",
+        "dueDate": "01/15/2025 2:00 PM",
+        "due_date": "2025-01-15T14:00:00Z",
+        "created_at": "2025-01-10T10:30:00Z",
+        "location": "Zone A",
+        "warehouse": { "code": "WH-A", "name": "Warehouse A" },
+        "warehouse_zone": "Zone A",
+        "type": "hardware",
+        "order_type": "hardware",
+        "value": 2450
+      },
+      {
+        "id": "ORD-2025-002",
+        "order_id": "ORD-2025-002",
+        "order_number": "ORD-2025-002",
+        "merchantName": "SmartRetail Inc",
+        "customer": { "name": "SmartRetail Inc", "email": "orders@smartretail.com" },
+        "items": 8,
+        "item_count": 8,
+        "priority": "high",
+        "status": "pending",
+        "assignedTo": "John Smith",
+        "assigned_to": { "id": "W001", "name": "John Smith" },
+        "assignedBy": "System",
+        "assignedAt": "2025-01-11T09:15:00Z",
+        "assigned_at": "2025-01-11T09:15:00Z",
+        "dueDate": "01/15/2025 3:00 PM",
+        "due_date": "2025-01-15T15:00:00Z",
+        "created_at": "2025-01-11T09:15:00Z",
+        "location": "Zone B",
+        "warehouse": { "code": "WH-B", "name": "Warehouse B" },
+        "warehouse_zone": "Zone B",
+        "type": "hardware",
+        "order_type": "hardware",
+        "value": 1850
+      },
+      {
+        "id": "ORD-2025-003",
+        "order_id": "ORD-2025-003",
+        "merchantName": "Downtown Coffee Shop",
+        "customer": { "name": "Downtown Coffee Shop", "email": "orders@downtowncoffee.com" },
+        "items": 5,
+        "item_count": 5,
+        "priority": "medium",
+        "status": "in-progress",
+        "assignedTo": "Emma Davis",
+        "assigned_to": { "id": "W002", "name": "Emma Davis" },
+        "assignedBy": "Mike Chen",
+        "assignedAt": "2025-01-12T11:00:00Z",
+        "assigned_at": "2025-01-12T11:00:00Z",
+        "dueDate": "01/15/2025 4:00 PM",
+        "due_date": "2025-01-15T16:00:00Z",
+        "created_at": "2025-01-12T11:00:00Z",
+        "location": "Zone A",
+        "warehouse": { "code": "WH-A", "name": "Warehouse A" },
+        "warehouse_zone": "Zone A",
+        "type": "hardware",
+        "order_type": "hardware",
+        "value": 1200
+      },
+      {
+        "id": "ORD-2025-004",
+        "order_id": "ORD-2025-004",
+        "merchantName": "Urban Bistro",
+        "customer": { "name": "Urban Bistro", "email": "orders@urbanbistro.com" },
+        "items": 3,
+        "item_count": 3,
+        "priority": "low",
+        "status": "completed",
+        "assignedTo": "Sarah Lee",
+        "assigned_to": { "id": "W004", "name": "Sarah Lee" },
+        "assignedBy": "System",
+        "assignedAt": "2025-01-13T08:00:00Z",
+        "assigned_at": "2025-01-13T08:00:00Z",
+        "dueDate": "01/14/2025 12:00 PM",
+        "due_date": "2025-01-14T12:00:00Z",
+        "created_at": "2025-01-13T08:00:00Z",
+        "location": "Zone B",
+        "warehouse": { "code": "WH-B", "name": "Warehouse B" },
+        "warehouse_zone": "Zone B",
+        "type": "hardware",
+        "order_type": "hardware",
+        "value": 890
+      },
+      {
+        "id": "ORD-2025-005",
+        "order_id": "ORD-2025-005",
+        "merchantName": "Tech Store Plus",
+        "customer": { "name": "Tech Store Plus", "email": "orders@techstoreplus.com" },
+        "items": 7,
+        "item_count": 7,
+        "priority": "high",
+        "status": "in-progress",
+        "assignedTo": "John Smith",
+        "assigned_to": { "id": "W001", "name": "John Smith" },
+        "assignedBy": "Mike Chen",
+        "assignedAt": "2025-01-14T09:30:00Z",
+        "assigned_at": "2025-01-14T09:30:00Z",
+        "dueDate": "01/15/2025 6:00 PM",
+        "due_date": "2025-01-15T18:00:00Z",
+        "created_at": "2025-01-14T09:30:00Z",
+        "location": "Zone A",
+        "warehouse": { "code": "WH-A", "name": "Warehouse A" },
+        "warehouse_zone": "Zone A",
+        "type": "hardware",
+        "order_type": "hardware",
+        "value": 5200
+      }
+    ],
+    "total": 5,
+    "page": 1,
+    "limit": 10,
+    "detail": {
+      "id": "ORD-2025-001",
+      "merchantName": "TechCorp Solutions",
+      "merchantEmail": "orders@techcorp.com",
+      "merchantPhone": "(555) 111-2222",
+      "merchantAddress": "456 Business Ave, Tech City, CA 94000",
+      "status": "in-progress",
+      "priority": "high",
+      "assignedTo": "John Smith",
+      "warehouse": "Warehouse A",
+      "zone": "Zone A-1",
+      "itemCount": 5,
+      "estimatedCompletion": "2025-01-15 16:30",
+      "slaStatus": "on-time",
+      "timeRemaining": "2h 30m",
+      "progress": 40,
+      "value": 2450,
+      "items": [
+        { "id": "ITM-001", "sku": "POS-A750", "name": "Clover Flex POS Terminal", "quantity": 2, "location": "A-1-B5", "status": "picked", "category": "POS Terminals" },
+        { "id": "ITM-002", "sku": "RCT-PR200", "name": "Thermal Receipt Printer", "quantity": 1, "location": "A-1-C3", "status": "pending", "category": "Printers" }
+      ]
+    },
+    "timeline": [
+      { "id": "TL-001", "event_type": "created", "timestamp": "2025-01-10T10:30:00Z", "actor": "System", "description": "Order created" },
+      { "id": "TL-002", "event_type": "assigned", "timestamp": "2025-01-10T10:35:00Z", "actor": "Mike Chen", "description": "Assigned to John Smith" },
+      { "id": "TL-003", "event_type": "picking_started", "timestamp": "2025-01-10T11:00:00Z", "actor": "John Smith", "description": "Started picking" }
+    ],
+    "issues": [],
+    "notes": []
+  },
+
+  "inventory": {
+    "items": [
+      { "id": "INV-001", "name": "POS Terminal Pro", "product_name": "POS Terminal Pro", "sku": "PT-PRO-2024", "category": "Terminals", "quantity": 45, "reserved_quantity": 12, "available_quantity": 33, "damageOutOfWarranty": 3, "damageInWarranty": 2, "reorder_point": 20, "minQuantity": 20, "stock_status": "in-stock", "status": "in-stock", "bin_location": "Zone A, Bin 15", "location": "Zone A, Bin 15", "zone": "Zone A", "aisle": "Bin 15", "cost_price": 450, "cost": "$450.00", "value": "$20,250" },
+      { "id": "INV-002", "name": "Thermal Receipt Printer", "product_name": "Thermal Receipt Printer", "sku": "TR-PRINT-80", "category": "Printers", "quantity": 8, "reserved_quantity": 5, "available_quantity": 3, "damageOutOfWarranty": 1, "damageInWarranty": 0, "reorder_point": 15, "minQuantity": 15, "stock_status": "low-stock", "status": "low-stock", "bin_location": "Zone B, Bin 03", "location": "Zone B, Bin 03", "zone": "Zone B", "aisle": "Bin 03", "cost_price": 150, "cost": "$150.00", "value": "$1,200" },
+      { "id": "INV-003", "name": "Barcode Scanner 2D", "product_name": "Barcode Scanner 2D", "sku": "BC-2D-SCAN", "category": "Scanners", "quantity": 67, "reserved_quantity": 18, "available_quantity": 49, "damageOutOfWarranty": 4, "damageInWarranty": 1, "reorder_point": 25, "minQuantity": 25, "stock_status": "in-stock", "status": "in-stock", "bin_location": "Zone A, Bin 22", "location": "Zone A, Bin 22", "zone": "Zone A", "aisle": "Bin 22", "cost_price": 89, "cost": "$89.00", "value": "$5,963" },
+      { "id": "INV-004", "name": "Cash Drawer Standard", "product_name": "Cash Drawer Standard", "sku": "CD-STD-16", "category": "Cash Drawers", "quantity": 0, "reserved_quantity": 0, "available_quantity": 0, "damageOutOfWarranty": 0, "damageInWarranty": 0, "reorder_point": 10, "minQuantity": 10, "stock_status": "out-of-stock", "status": "out-of-stock", "bin_location": "Zone C, Bin 08", "location": "Zone C, Bin 08", "zone": "Zone C", "aisle": "Bin 08", "cost_price": 75, "cost": "$75.00", "value": "$0" },
+      { "id": "INV-005", "name": "Wireless Card Reader", "product_name": "Wireless Card Reader", "sku": "WCR-BT-PRO", "category": "Card Readers", "quantity": 28, "reserved_quantity": 8, "available_quantity": 20, "damageOutOfWarranty": 2, "damageInWarranty": 1, "reorder_point": 15, "minQuantity": 15, "stock_status": "in-stock", "status": "in-stock", "bin_location": "Zone B, Bin 12", "location": "Zone B, Bin 12", "zone": "Zone B", "aisle": "Bin 12", "cost_price": 125, "cost": "$125.00", "value": "$3,500" }
+    ],
+    "total": 5,
+    "page": 1,
+    "limit": 10,
+    "movementHistory": [
+      { "id": "MV-001", "item_id": "INV-001", "movement_type": "stock_in", "quantity": 50, "performed_by": "John Smith", "timestamp": "2025-01-10T08:00:00Z", "notes": "New shipment received" },
+      { "id": "MV-002", "item_id": "INV-001", "movement_type": "adjustment", "quantity": -5, "performed_by": "Mike Chen", "timestamp": "2025-01-12T14:30:00Z", "notes": "Damaged items removed" }
+    ]
+  },
+
+  "hrms": {
+    "currentStatus": {
+      "is_checked_in": true,
+      "check_in_time": "2025-01-15T08:00:00Z",
+      "current_warehouse": "Warehouse A",
+      "current_zone": "Zone A-1",
+      "hours_today": 4.5,
+      "break_time_used": 30
+    },
+    "checkInResponse": {
+      "id": "ATT-001",
+      "user_id": "1",
+      "check_in_time": "2025-01-15T08:00:00Z",
+      "warehouse_id": "WH-A",
+      "location": "Warehouse A",
+      "status": "checked_in"
+    },
+    "checkOutResponse": {
+      "id": "ATT-001",
+      "user_id": "1",
+      "check_out_time": "2025-01-15T16:30:00Z",
+      "total_hours": 8.5,
+      "overtime_hours": 0.5,
+      "status": "checked_out"
+    },
+    "myAttendance": [
+      { "id": "ATT-001", "date": "2025-01-15", "check_in_time": "08:00", "check_out_time": "16:30", "total_hours": 8.5, "overtime_hours": 0.5, "status": "present" },
+      { "id": "ATT-002", "date": "2025-01-14", "check_in_time": "08:15", "check_out_time": "16:45", "total_hours": 8.5, "overtime_hours": 0.5, "status": "present" },
+      { "id": "ATT-003", "date": "2025-01-13", "check_in_time": "08:00", "check_out_time": "16:00", "total_hours": 8, "overtime_hours": 0, "status": "present" }
+    ],
+    "attendanceSummary": {
+      "total_days": 22,
+      "present_days": 20,
+      "absent_days": 1,
+      "leave_days": 1,
+      "total_hours": 168,
+      "overtime_hours": 8
+    },
+    "leaveBalance": {
+      "annual_leave_total": 20,
+      "annual_leave_used": 5,
+      "annual_leave_remaining": 15,
+      "sick_leave_total": 10,
+      "sick_leave_used": 1,
+      "sick_leave_remaining": 9,
+      "personal_leave_total": 5,
+      "personal_leave_used": 0.5,
+      "personal_leave_remaining": 4.5
+    },
+    "leaveRequests": [
+      { "id": "LR001", "type": "Annual Leave", "leave_type": "annual", "dates": "Sep 23-27, 2025", "start_date": "2025-09-23", "end_date": "2025-09-27", "status": "pending", "submittedDate": "Sep 10, 2025", "submitted_date": "2025-09-10", "reason": "Family vacation to visit relatives during fall season.", "days": "5 days", "total_days": 5, "approver": "Sarah Mitchell (Manager)" },
+      { "id": "LR002", "type": "Sick Leave", "leave_type": "sick", "dates": "Sep 5, 2025", "start_date": "2025-09-05", "end_date": "2025-09-05", "status": "approved", "submittedDate": "Sep 5, 2025", "submitted_date": "2025-09-05", "reason": "Flu symptoms and fever. Doctor recommended rest.", "days": "1 day", "total_days": 1, "approver": "Sarah Mitchell (Manager)", "approvedDate": "Sep 5, 2025" },
+      { "id": "LR003", "type": "Personal Leave", "leave_type": "personal", "dates": "Aug 15, 2025", "start_date": "2025-08-15", "end_date": "2025-08-15", "status": "approved", "submittedDate": "Aug 10, 2025", "submitted_date": "2025-08-10", "reason": "Attending medical appointment for annual check-up.", "days": "0.5 days (Morning)", "total_days": 0.5, "approver": "Sarah Mitchell (Manager)", "approvedDate": "Aug 12, 2025" },
+      { "id": "LR004", "type": "Emergency Leave", "leave_type": "emergency", "dates": "Aug 28, 2025", "start_date": "2025-08-28", "end_date": "2025-08-28", "status": "rejected", "submittedDate": "Aug 25, 2025", "submitted_date": "2025-08-25", "reason": "Family emergency resolved sooner than expected.", "days": "1 day", "total_days": 1, "approver": "Sarah Mitchell (Manager)", "rejectedDate": "Aug 27, 2025", "rejectionReason": "Employee informed that family emergency was resolved and leave is no longer required." },
+      { "id": "LR005", "type": "Annual Leave", "leave_type": "annual", "dates": "Oct 5-7, 2025", "start_date": "2025-10-05", "end_date": "2025-10-07", "status": "pending", "submittedDate": "Sep 20, 2025", "submitted_date": "2025-09-20", "reason": "Long weekend getaway to celebrate wedding anniversary.", "days": "3 days", "total_days": 3, "approver": "Sarah Mitchell (Manager)" },
+      { "id": "LR006", "type": "Personal Leave", "leave_type": "personal", "dates": "Oct 12, 2025", "start_date": "2025-10-12", "end_date": "2025-10-12", "status": "pending", "submittedDate": "Sep 22, 2025", "submitted_date": "2025-09-22", "reason": "Dental procedure requiring recovery time.", "days": "1 day", "total_days": 1, "approver": "Sarah Mitchell (Manager)" },
+      { "id": "LR007", "type": "Sick Leave", "leave_type": "sick", "dates": "Sep 25, 2025", "start_date": "2025-09-25", "end_date": "2025-09-25", "status": "pending", "submittedDate": "Sep 24, 2025", "submitted_date": "2025-09-24", "reason": "Migraine and severe headache requiring rest.", "days": "1 day", "total_days": 1, "approver": "Sarah Mitchell (Manager)" }
+    ],
+    "todayOnLeave": [
+      { "user_id": "5", "name": "Robert Kumar", "leave_type": "annual", "until": "2025-01-17" }
+    ],
+    "leaveCalendar": [],
+    "schedules": [
+      { "id": "SCH-001", "user_id": "1", "date": "2025-01-16", "start_time": "08:00", "end_time": "16:00", "warehouse": "Warehouse A", "shift": "Morning" },
+      { "id": "SCH-002", "user_id": "1", "date": "2025-01-17", "start_time": "08:00", "end_time": "16:00", "warehouse": "Warehouse A", "shift": "Morning" }
+    ],
+    "timesheet": {
+      "currentWeek": {
+        "totalHours": 38.5,
+        "targetHours": 40,
+        "overtimeHours": 2.5,
+        "weeklyEntries": [
+          { "day": "Monday", "date": "Sep 16", "clockIn": "8:00 AM", "clockOut": "4:00 PM", "breakTime": "1.0", "totalHours": "7.0", "status": "worked", "overtime": "0" },
+          { "day": "Tuesday", "date": "Sep 17", "clockIn": "8:00 AM", "clockOut": "6:00 PM", "breakTime": "1.0", "totalHours": "9.0", "status": "worked", "overtime": "1.0" },
+          { "day": "Wednesday", "date": "Sep 18", "clockIn": "-", "clockOut": "-", "breakTime": "-", "totalHours": "8.0", "status": "vacation", "overtime": "0" },
+          { "day": "Thursday", "date": "Sep 19", "clockIn": "8:00 AM", "clockOut": "6:30 PM", "breakTime": "1.0", "totalHours": "9.5", "status": "worked", "overtime": "1.5" },
+          { "day": "Friday", "date": "Sep 20", "clockIn": "8:00 AM", "clockOut": "4:00 PM", "breakTime": "1.0", "totalHours": "7.0", "status": "worked", "overtime": "0" },
+          { "day": "Saturday", "date": "Sep 21", "clockIn": "-", "clockOut": "-", "breakTime": "-", "totalHours": "0", "status": "off", "overtime": "0" },
+          { "day": "Sunday", "date": "Sep 22", "clockIn": "-", "clockOut": "-", "breakTime": "-", "totalHours": "0", "status": "off", "overtime": "0" }
+        ]
+      },
+      "thisMonth": { "totalHours": 152, "targetHours": 160, "overtimeHours": 8 }
+    },
+    "scheduleData": {
+      "thisWeek": [
+        { "day": "Monday", "date": "Sep 16", "startTime": "8:00 AM", "endTime": "4:00 PM", "breakTime": "1.0", "totalHours": "8", "location": "Warehouse A", "status": "scheduled" },
+        { "day": "Tuesday", "date": "Sep 17", "startTime": "7:00 AM", "endTime": "3:00 PM", "breakTime": "1.0", "totalHours": "8", "location": "Warehouse B", "status": "modified" },
+        { "day": "Wednesday", "date": "Sep 18", "startTime": "-", "endTime": "-", "breakTime": "-", "totalHours": "8", "location": "-", "status": "vacation" },
+        { "day": "Thursday", "date": "Sep 19", "startTime": "8:00 AM", "endTime": "4:00 PM", "breakTime": "1.0", "totalHours": "8", "location": "Warehouse A", "status": "scheduled" },
+        { "day": "Friday", "date": "Sep 20", "startTime": "9:00 AM", "endTime": "5:00 PM", "breakTime": "1.0", "totalHours": "8", "location": "Warehouse C", "status": "modified" },
+        { "day": "Saturday", "date": "Sep 21", "startTime": "-", "endTime": "-", "breakTime": "-", "totalHours": "0", "location": "-", "status": "off" },
+        { "day": "Sunday", "date": "Sep 22", "startTime": "-", "endTime": "-", "breakTime": "-", "totalHours": "0", "location": "-", "status": "off" }
+      ]
+    }
+  },
+
+  "users": {
+    "list": [
+      { "id": "USR-001", "firstName": "John", "lastName": "Smith", "name": "John Smith", "email": "john.smith@a2zpos.com", "role": "fulfillment-staff", "status": "active", "lastLogin": "2024-01-15 14:30", "last_login": "2024-01-15T14:30:00Z", "dateCreated": "2023-12-01", "created_at": "2023-12-01T00:00:00Z", "permissions": ["inventory.read", "orders.read", "picklists.write"], "department": "Warehouse Operations", "phoneNumber": "+1-555-0123", "employeeId": "EMP-001", "statusChangeDate": "2023-12-01" },
+      { "id": "USR-002", "firstName": "Sarah", "lastName": "Chen", "name": "Sarah Chen", "email": "sarah.chen@a2zpos.com", "role": "warehouse-manager", "status": "active", "lastLogin": "2024-01-15 16:45", "last_login": "2024-01-15T16:45:00Z", "dateCreated": "2023-11-15", "created_at": "2023-11-15T00:00:00Z", "permissions": ["inventory.admin", "orders.admin", "reports.read", "team.admin"], "department": "Operations Management", "phoneNumber": "+1-555-0124", "employeeId": "EMP-002", "statusChangeDate": "2023-11-15" },
+      { "id": "USR-003", "firstName": "Mike", "lastName": "Davis", "name": "Mike Davis", "email": "mike.davis@a2zpos.com", "role": "fulfillment-staff", "status": "inactive", "lastLogin": "2024-01-10 09:15", "last_login": "2024-01-10T09:15:00Z", "dateCreated": "2024-01-01", "created_at": "2024-01-01T00:00:00Z", "permissions": ["inventory.read", "orders.read"], "department": "Warehouse Operations", "phoneNumber": "+1-555-0125", "employeeId": "EMP-003" },
+      { "id": "USR-004", "firstName": "Emily", "lastName": "Johnson", "name": "Emily Johnson", "email": "emily.johnson@a2zpos.com", "role": "fulfillment-staff", "status": "active", "lastLogin": "2024-01-15 11:20", "last_login": "2024-01-15T11:20:00Z", "dateCreated": "2023-10-20", "created_at": "2023-10-20T00:00:00Z", "permissions": ["inventory.read", "orders.read", "picklists.write"], "department": "Warehouse Operations", "phoneNumber": "+1-555-0126", "employeeId": "EMP-004", "statusChangeDate": "2023-10-20" },
+      { "id": "USR-005", "firstName": "Alex", "lastName": "Rodriguez", "name": "Alex Rodriguez", "email": "alex.rodriguez@a2zpos.com", "role": "super-admin", "status": "active", "lastLogin": "2024-01-15 17:00", "last_login": "2024-01-15T17:00:00Z", "dateCreated": "2023-08-01", "created_at": "2023-08-01T00:00:00Z", "permissions": ["*"], "department": "IT Administration", "phoneNumber": "+1-555-0127", "employeeId": "EMP-005", "statusChangeDate": "2023-08-01" }
+    ],
+    "total": 5,
+    "page": 1,
+    "limit": 10
+  },
+
+  "managerDashboard": {
+    "workers": [
+      { "id": "W001", "name": "John Smith", "role": "picker", "status": "available", "warehouse": "Warehouse A", "zone": "Zone A-1", "currentOrder": "ORD-2024-001", "ordersCompleted": 8, "efficiency": 94, "workload": 75, "skills": ["Electronics", "Fragile Items"], "shiftStart": "08:00", "shiftEnd": "16:00", "lastActivity": "2 minutes ago", "location": "A-1-B5", "certifications": ["Hazmat Level 1", "Quality Inspector"] },
+      { "id": "W002", "name": "Emma Davis", "role": "packer", "status": "available", "warehouse": "Warehouse B", "zone": "Zone B-2", "currentOrder": "ORD-2024-002", "ordersCompleted": 12, "efficiency": 96, "workload": 80, "skills": ["Standard Packing", "Express Orders"], "shiftStart": "08:00", "shiftEnd": "16:00", "lastActivity": "1 minute ago", "location": "B-2-C3", "certifications": ["Packaging Specialist", "Safety Officer"] },
+      { "id": "W003", "name": "Mike Chen", "role": "manager", "status": "available", "warehouse": "Warehouse A", "zone": "All Zones", "ordersCompleted": 156, "efficiency": 88, "workload": 60, "skills": ["Team Management", "Exception Handling", "Process Optimization"], "shiftStart": "07:00", "shiftEnd": "15:00", "lastActivity": "5 minutes ago", "location": "Manager Office A", "certifications": ["Warehouse Management", "Lean Six Sigma", "Safety Supervisor"] },
+      { "id": "W004", "name": "Sarah Lee", "role": "handler", "status": "busy", "warehouse": "Warehouse B", "zone": "Zone B-1", "ordersCompleted": 15, "efficiency": 92, "workload": 0, "skills": ["Quality Control", "Exception Handling", "Returns Processing"], "shiftStart": "08:00", "shiftEnd": "16:00", "lastActivity": "10 minutes ago", "location": "Returns Processing", "certifications": ["Quality Inspector", "Returns Specialist"] }
+    ],
+    "deliveryPartners": [
+      { "id": "dp1", "name": "FedEx Express", "efficiency": 96, "averageDeliveryTime": "1-2 days" },
+      { "id": "dp2", "name": "UPS Ground", "efficiency": 94, "averageDeliveryTime": "3-5 days" },
+      { "id": "dp3", "name": "USPS Priority", "efficiency": 92, "averageDeliveryTime": "2-3 days" },
+      { "id": "dp4", "name": "DHL Express", "efficiency": 97, "averageDeliveryTime": "1-2 days" },
+      { "id": "dp5", "name": "Local Courier", "efficiency": 98, "averageDeliveryTime": "Same day" }
+    ],
+    "returnOrders": [
+      { "id": "RET-2025-001", "merchantSource": "TechCorp Solutions", "sourceType": "Merchant", "itemsReturned": "2x POS Terminal, 1x Card Reader, 1x Receipt Printer", "returnStatus": "in-progress", "receivedDate": "01/15/2025 9:30 AM", "location": "Return Zone A", "assignedTo": "Emma Wilson", "priority": "high" },
+      { "id": "RET-2025-002", "merchantSource": "SmartMart Inc", "sourceType": "Merchant", "itemsReturned": "1x Barcode Scanner, 2x Receipt Printer", "returnStatus": "in-progress", "receivedDate": "01/15/2025 10:15 AM", "location": "Return Zone A", "assignedTo": "Emma Wilson", "priority": "medium" }
+    ],
+    "cancellationOrders": [
+      { "id": "CNL-2025-001", "merchantName": "TechCorp Solutions", "itemsCancelled": "1x POS Terminal, 2x Card Reader", "cancellationStatus": "in-progress", "cancellationDate": "01/15/2025 2:20 PM", "location": "Return Zone B", "assignedTo": "Alex Johnson", "priority": "high" },
+      { "id": "CNL-2025-002", "merchantName": "Retail Express", "itemsCancelled": "3x Receipt Printer", "cancellationStatus": "in-progress", "cancellationDate": "01/14/2025 10:15 AM", "location": "QC Area", "assignedTo": "Maya Patel", "priority": "medium" }
+    ],
+    "supplierReturns": [
+      { "id": "SUP-RET-2025-001", "supplierName": "TechHardware Inc.", "supplierEmail": "returns@techhardware.com", "supplierPhone": "+1-555-0123", "supplierAddress": "123 Supplier Lane, Warehouse City, ST 12345", "itemsReturned": "5x Defective POS Terminal", "returnStatus": "in-progress", "trackingStatus": "initiated", "initiatedDate": "01/15/2025 8:00 AM", "location": "Return Zone B", "assignedTo": "Emma Wilson", "priority": "high", "returnReason": "Manufacturing Defect" }
+    ],
+    "replacementOrders": [
+      { "id": "REP-2025-001", "merchantName": "Downtown Coffee Shop", "itemsToReplace": "2x Clover Mini - Defective Screen", "replacementStatus": "in-progress", "requestedDate": "01/15/2025 10:00 AM", "location": "Replacement Zone A", "assignedTo": "Sarah Chen", "priority": "high", "reason": "Hardware Defect" }
+    ]
+  },
+
+  "adminDashboard": {
+    "orders": [
+      { "id": "ORD-2024-001", "merchantName": "Sarah Johnson", "merchantEmail": "sarah.johnson@example.com", "status": "in-progress", "priority": "high", "assignedTo": "John Smith", "warehouse": "Warehouse A", "zone": "Zone A-1", "itemCount": 5, "estimatedCompletion": "2024-01-15 16:30", "slaStatus": "on-time", "timeRemaining": "2h 30m", "progress": 40, "value": 2450 },
+      { "id": "ORD-2024-002", "merchantName": "Mike Chen", "merchantEmail": "mike.chen@techstore.com", "status": "in-progress", "priority": "high", "assignedTo": "Emma Davis", "warehouse": "Warehouse B", "zone": "Zone B-2", "itemCount": 3, "estimatedCompletion": "2024-01-15 17:00", "slaStatus": "violated", "timeRemaining": "Overdue by 45m", "progress": 75, "value": 1850 }
+    ],
+    "workers": [
+      { "id": "W001", "name": "John Smith", "role": "picker", "status": "available", "warehouse": "Warehouse A", "ordersCompleted": 8, "efficiency": 94 },
+      { "id": "W002", "name": "Emma Davis", "role": "packer", "status": "available", "warehouse": "Warehouse B", "ordersCompleted": 12, "efficiency": 96 }
+    ],
+    "processSteps": [
+      { "id": "PS_VAL", "name": "Order Validation", "description": "Validate order details and inventory availability", "slaTime": 10, "required": true, "order": 1, "enabled": true, "prerequisites": [] },
+      { "id": "PS_PICK", "name": "Picking", "description": "Pick items from warehouse locations", "slaTime": 30, "required": true, "order": 2, "enabled": true, "prerequisites": ["PS_VAL"] },
+      { "id": "PS_QC", "name": "Quality Check", "description": "Inspect picked items for quality and accuracy", "slaTime": 15, "required": true, "order": 3, "enabled": true, "prerequisites": ["PS_PICK"] },
+      { "id": "PS_PACK", "name": "Packing", "description": "Pack items for shipping", "slaTime": 20, "required": true, "order": 4, "enabled": true, "prerequisites": ["PS_QC"] },
+      { "id": "PS_LABEL", "name": "Labeling", "description": "Apply shipping labels and documentation", "slaTime": 5, "required": true, "order": 5, "enabled": true, "prerequisites": ["PS_PACK"] },
+      { "id": "PS_HAND", "name": "Handover", "description": "Transfer to delivery partner", "slaTime": 10, "required": true, "order": 6, "enabled": true, "prerequisites": ["PS_LABEL"] }
+    ],
+    "auditStats": {
+      "total_events": 1245,
+      "errors": 18,
+      "warnings": 42,
+      "info": 1185
+    }
+  },
+
+  "suppliers": {
+    "list": [
+      { "id": "SUP-001", "code": "TH-001", "company_name": "TechHardware Inc.", "contact_name": "John Wilson", "email": "contact@techhardware.com", "phone": "+1-555-0123", "website": "https://techhardware.com", "address": { "street": "123 Supplier Lane", "city": "Warehouse City", "state": "ST", "postal_code": "12345", "country": "USA" }, "status": "active", "rating": 4.5, "total_orders": 142, "created_at": "2023-08-01T00:00:00Z" },
+      { "id": "SUP-002", "code": "PT-002", "company_name": "POS Tech Distributors", "contact_name": "Mary Anderson", "email": "sales@postech.com", "phone": "+1-555-0234", "website": "https://postech.com", "address": { "street": "456 Commerce St", "city": "Tech City", "state": "CA", "postal_code": "94000", "country": "USA" }, "status": "active", "rating": 4.8, "total_orders": 89, "created_at": "2023-09-15T00:00:00Z" },
+      { "id": "SUP-003", "code": "RP-003", "company_name": "Receipt Printers Co.", "contact_name": "Robert Kim", "email": "info@receiptprinters.com", "phone": "+1-555-0345", "website": "https://receiptprinters.com", "address": { "street": "789 Industrial Ave", "city": "Business Park", "state": "NY", "postal_code": "10001", "country": "USA" }, "status": "active", "rating": 4.2, "total_orders": 56, "created_at": "2023-10-20T00:00:00Z" }
+    ],
+    "total": 3,
+    "page": 1,
+    "limit": 10
+  },
+
+  "warehouses": {
+    "list": [
+      { "id": "WH-A", "code": "WH-A", "name": "Warehouse A", "address": "1000 Logistics Way, Tech City, CA 94000", "status": "active", "capacity": 10000, "current_utilization": 78 },
+      { "id": "WH-B", "code": "WH-B", "name": "Warehouse B", "address": "2000 Distribution Blvd, Business Park, NY 10001", "status": "active", "capacity": 8000, "current_utilization": 65 },
+      { "id": "WH-C", "code": "WH-C", "name": "Warehouse C", "address": "3000 Commerce Dr, Chicago, IL 60601", "status": "active", "capacity": 6000, "current_utilization": 52 }
+    ],
+    "zones": [
+      { "id": "Z-A1", "warehouse_id": "WH-A", "name": "Zone A-1", "type": "picking", "capacity": 2000 },
+      { "id": "Z-A2", "warehouse_id": "WH-A", "name": "Zone A-2", "type": "packing", "capacity": 1500 },
+      { "id": "Z-B1", "warehouse_id": "WH-B", "name": "Zone B-1", "type": "storage", "capacity": 3000 },
+      { "id": "Z-B2", "warehouse_id": "WH-B", "name": "Zone B-2", "type": "picking", "capacity": 2000 }
+    ],
+    "total": 3
+  },
+
+  "settings": {
+    "configurations": [
+      { "key": "sla.default_minutes", "value": "60", "description": "Default SLA in minutes", "category": "SLA", "updated_at": "2025-01-01T00:00:00Z" },
+      { "key": "notifications.email_enabled", "value": "true", "description": "Enable email notifications", "category": "Notifications", "updated_at": "2025-01-01T00:00:00Z" },
+      { "key": "inventory.low_stock_threshold", "value": "20", "description": "Low stock alert threshold percentage", "category": "Inventory", "updated_at": "2025-01-01T00:00:00Z" }
+    ],
+    "integrations": [
+      { "id": "INT-001", "name": "Shopify Connector", "type": "ecommerce", "status": "active", "config": {}, "last_sync": "2025-01-15T10:00:00Z" },
+      { "id": "INT-002", "name": "FedEx Shipping", "type": "shipping", "status": "active", "config": {}, "last_sync": "2025-01-15T11:00:00Z" }
+    ],
+    "retentionPolicies": [
+      { "id": "RET-001", "data_type": "orders", "retention_days": 365, "auto_archive": true },
+      { "id": "RET-002", "data_type": "audit_logs", "retention_days": 730, "auto_archive": true }
+    ],
+    "notificationPreferences": {
+      "email_enabled": true,
+      "sms_enabled": false,
+      "push_enabled": true,
+      "categories": { "orders": true, "inventory": true, "alerts": true }
+    }
+  },
+
+  "auditLogs": {
+    "list": [
+      { "id": "AUD-001", "event_type": "user_login", "user_id": "USR-001", "user_name": "John Smith", "timestamp": "2025-01-15T08:00:00Z", "description": "User logged in", "level": "info", "ip_address": "192.168.1.100" },
+      { "id": "AUD-002", "event_type": "order_created", "user_id": "USR-002", "user_name": "Sarah Chen", "timestamp": "2025-01-15T09:30:00Z", "description": "Created order ORD-2025-001", "level": "info", "ip_address": "192.168.1.101" },
+      { "id": "AUD-003", "event_type": "inventory_adjustment", "user_id": "USR-005", "user_name": "Alex Rodriguez", "timestamp": "2025-01-15T11:15:00Z", "description": "Adjusted stock for INV-002 by -3 units", "level": "warning", "ip_address": "192.168.1.105" }
+    ],
+    "total": 3,
+    "page": 1,
+    "limit": 10,
+    "stats": {
+      "total_events": 1245,
+      "by_level": { "info": 1185, "warning": 42, "error": 18 },
+      "by_event_type": { "user_login": 256, "order_created": 247, "order_updated": 180 }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+---
+description: High-level orientation for the a2z-warehouseapp-reactjs codebase
+alwaysApply: true
+---
+
+# Warehouse App context
+
+`a2z-warehouseapp-reactjs` is the React + TypeScript + Vite warehouse
+management app. It now mirrors the Redux + Redux Saga architecture used
+by `a2zpos-web-reactjs` (the workspace source of truth) so the two
+projects share a single mental model.
+
+## Tech stack
+
+- **React 18 + TypeScript**, built with **Vite**
+- **Tailwind v4** + **shadcn/ui** for presentation
+- **Redux Toolkit + Redux Saga + redux-injectors** for state and async
+- **sonner** for toast notifications (driven from the root slice)
+- **lucide-react** for icons; **recharts** for visualisations
+
+## Key entry points
+
+- `src/main.tsx` — renders `<RootProviders><App /></RootProviders>`
+- `src/App.tsx` — owns active page routing, role / auth gates, top-level
+  layout; lazy-imports containers from `src/containers/`
+- `src/root/index.tsx` — `RootProviders` (Redux Provider + global
+  overlays + `registerFetchInterceptor`)
+- `src/configuration/store/index.ts` — store + saga middleware +
+  injectors enhancer
+
+## Architecture pointers
+
+For deeper rules read:
+- `.cursor/rules/warehouse-architecture.mdc`
+- `.cursor/rules/warehouse-container-pattern.mdc`
+- `docs/ARCHITECTURE.md`
+- `docs/PAGE-ROLE-FUNCTIONALITY.md`
+
+When making changes, default to the patterns established in the
+`a2zpos-web-reactjs` project unless the warehouse app has a documented
+exception (notably: TypeScript, Vite, Tailwind / shadcn, custom in-app
+router via `PageType`).

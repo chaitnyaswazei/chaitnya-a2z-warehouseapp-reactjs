@@ -1,0 +1,141 @@
+---
+description: Architecture conventions for a2z-warehouseapp-reactjs (Redux + Saga, mirroring a2zpos-web-reactjs)
+alwaysApply: false
+globs:
+  - "src/**/*.ts"
+  - "src/**/*.tsx"
+---
+
+# Warehouse App Architecture
+
+The warehouse app follows the same Redux + Saga architecture as
+`a2zpos-web-reactjs` (the workspace source of truth) but stays on
+TypeScript + Vite. Use these conventions whenever you touch the codebase.
+
+## Source of truth
+The canonical patterns live in `a2zpos-web-reactjs/`. When introducing new
+code, mirror that project's structure rather than inventing a new shape.
+
+## Folder layout
+
+```
+src/
+  configuration/        # store + network layer (singletons)
+    store/index.ts
+    network/
+      Constants.ts      # base URL, timeouts, public endpoints
+      path.ts           # API path catalogue grouped by domain
+      FetchService.ts   # apiFetch (auth + warehouse headers + timeout)
+      FetchInterceptor.ts
+      bootstrap.ts      # hooks fetch errors into root actions
+  root/                 # global slice (dialog, toast, loader, auth)
+    constants.ts
+    actions.ts
+    reducer.ts
+    saga.ts
+    selectors.ts
+    AuthBridge.tsx
+    index.tsx
+  routes/
+    constants.ts        # PageType, UserRole
+    index.tsx
+  containers/<Feature>/ # 6-file Redux module per feature
+    constants.ts
+    actions.ts
+    reducer.ts
+    selectors.ts
+    saga.ts
+    index.tsx
+  components/
+    Shared/             # Loader, RootDialog, CustomToast
+    pages/              # presentational page implementations
+    flows/              # modal flows that dispatch into containers
+    ui/                 # shadcn primitives
+  utilities/
+    SessionService.ts
+    LoadingInterceptor.ts
+    CommonConstants.ts
+    CommonValidators.ts
+    keyMirror.ts
+    withSuspense.tsx
+    withRouter.tsx
+    createContainer.tsx
+    createFeatureReducer.ts
+    createScaffoldContainer.tsx
+```
+
+## Container 6-file module pattern
+
+Every wired feature lives under `src/containers/<Feature>/` with exactly
+these files:
+
+| File | Responsibility |
+|------|----------------|
+| `constants.ts` | `pageName` literal + `ActionTypes` from `keyMirror` |
+| `reducer.ts` | `classDTO` + `responseDTO` state via `createFeatureReducer` |
+| `actions.ts` | `updateClassDTO`, `updateResponseDTO`, `resetData`, `api*` |
+| `selectors.ts` | `getClassDTO()`, `getResponseDTO()` from `reselect` |
+| `saga.ts` | `takeLatest` + `apiFetch` + `loadingInterceptor` for each `api*` |
+| `index.tsx` | `useInjectReducer` + `useInjectSaga`; renders presentational page |
+
+For features that don't yet own their data flow, build a scaffold
+container via `createScaffoldContainer` and incrementally move logic from
+the page into the saga.
+
+## Naming and state conventions
+
+- **Action types** include the `pageName` prefix to stay globally unique:
+  `keyMirror(["API_GET_ITEMS"] as const, pageName)` →
+  `"InventoryPage/API_GET_ITEMS"`.
+- **`classDTO`** holds UI-derived state (loading flag, search, filters,
+  pagination). **`responseDTO`** holds API-returned data.
+- **Async actions** start with `api*` (e.g. `apiGetOrders`,
+  `apiSubmitLeave`). They accept an optional `onResponse` callback for
+  side effects in the dispatching component.
+- Sagas wrap their handler in `loadingInterceptor` to toggle the global
+  loader: `takeLatest(ActionTypes.API_GET_ORDERS, loadingInterceptor, apiGetOrders)`.
+- Errors surface through `showRootDialog` rather than per-saga toasts.
+
+## Network layer
+
+Always call `apiFetch` from `configuration/network/FetchService`. Pass
+paths through `configuration/network/path` constants — never hardcode URL
+strings. New endpoints belong in the catalogue grouped by domain.
+
+`apiFetch` automatically:
+- attaches the bearer token via `SessionService`
+- adds the `X-Warehouse-Id` header when a warehouse is selected
+- enforces a 30s timeout via `AbortController`
+- routes lifecycle events through `FetchInterceptor` so the root slice
+  handles 401 / 403 / connection errors uniformly
+
+## Auth and session
+
+Use `SessionService` (`src/utilities/SessionService.ts`) for all token /
+session storage. Legacy `tokenService` and `tokenManager` are thin facades
+over it — do not extend them; migrate consumers to `SessionService`
+instead. Read auth from the root slice via `getAuthDTO()` once a feature
+moves off `useAuth()`.
+
+## Constraints during migration
+
+- Do not change UI / CSS / Tailwind classes.
+- Pages keep their current behaviour. Container modules add Redux
+  infrastructure beside them; consumers migrate to the saga `api*`
+  actions incrementally.
+- Orphan pages (`PicklistsPage`, `DispatchPage`, `DevicesPage`,
+  `HardwareOrdersPage`, `MerchantUploadsPage`, `AuditLogsPage`) stay
+  parked. They are excluded from `tsc --noEmit` in `tsconfig.json` and
+  are documented in `docs/PAGE-ROLE-FUNCTIONALITY.md`.
+- The legacy `services/api/*Service` and `src/api/services/*` stacks
+  remain in place until every consumer has moved to a container saga.
+
+## Adding a new feature
+
+1. Create `src/containers/<Feature>/` with the 6 files.
+2. Define paths in `configuration/network/path.ts`.
+3. Write the saga using `apiFetch` + `loadingInterceptor`; emit
+   `showRootDialog` on failure.
+4. Lazy-import the container in `App.tsx`
+   (`const FeaturePage = lazy(() => import("./containers/Feature"));`).
+5. Update `docs/PAGE-ROLE-FUNCTIONALITY.md` if access rules change.
